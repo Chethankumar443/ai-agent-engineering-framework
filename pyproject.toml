@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grok-framework"
+version = "1.0.0"
+description = "Standalone 4-Step Grok Bot (xAI) AI-Agent Engineering Framework CLI, instruction-bloat auditor, and deterministic verification runner."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Chethankumar443", email = "chethankumar.ulavi.00075@gmail.com"}]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Chethankumar443/grok-framework.git"
+
+[project.scripts]
+grok-framework = "grok_framework.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
