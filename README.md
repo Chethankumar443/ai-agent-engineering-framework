@@ -1,4 +1,4 @@
-# Grok Agent Engineering Framework (`grok-framework`)
+# AI Agent Engineering Framework
 
 [![CI](./assets/badges/ci.svg)](./.github/workflows/ci.yml)
 ![Python 3.11+](./assets/badges/python.svg)
@@ -7,7 +7,7 @@
 ![Evals 6/6 Passing](./assets/badges/evals.svg)
 [![Agent Skill](./assets/badges/skill.svg)](./SKILL.md)
 
-Standalone, zero-dependency implementation of the 4-step AI-agent engineering loop: **keep instructions lean -> build deterministic verification gates -> enforce autonomous build/verify/fix loops -> ship verified software**.
+Standalone, zero-dependency implementation of the **4-Step AI Agent Engineering Framework**: keep agent instructions lean, enforce deterministic verification gates, run autonomous build-verify-fix loops, and ship evidence-backed software.
 
 ## Install & Use
 
@@ -27,7 +27,7 @@ pip install -e .
 ## Quickstart
 
 ```bash
-# Audit any repository for bloated instructions or missing verification gates
+# Audit any repository for instruction bloat or missing verification gates
 grok-framework audit --project .
 
 # Scaffold a lean AGENTS.md + deterministic verification gate in a repo
@@ -50,12 +50,6 @@ Measured live via `python scripts/verify.py` and `python evals/run_evals.py` (`6
 | Golden Eval Pass Rate (`G1`–`G6`) | **6/6 PASS** |
 | Repo Audit Latency (200 runs, p50 / p95) | **0.4383 ms** / **1.034 ms** |
 | Full Self-Verification Gate (`verify.py`) | **259.67 ms** (`exit 0`, score `100/100`) |
-
-## Documentation
-
-- `SKILL.md` — Agent skill instructions (root-level for `skills.sh` auto-discovery)
-- `AGENTS.md` — Lean contributor/agent entry point
-- `docs/PRD.md`, `docs/TRD.md`, `docs/ARCHITECTURE.md` — Product and technical specifications
 
 ## License
 

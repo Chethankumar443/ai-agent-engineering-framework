@@ -1,10 +1,67 @@
 ---
-name: grok-agent-engineering
-description: Apply the 4-step Grok Bot (xAI) AI-agent engineering framework when building software, designing agent harnesses, structuring AGENTS.md or rules.md, or shipping code with AI agents.
+name: ai-agent-engineering-framework
+description: Production AI Agent Engineering Framework enforcing the 4-step autonomous software engineering loop: lean agent instructions, deterministic verification gates, self-checking build-verify-fix loops, and evidence-backed completion. Use when designing agent harnesses, auditing or trimming bloated AGENTS.md/rules files, setting up automated verification gates, or shipping production code with AI agents.
 ---
-# Grok Agent Engineering
+# AI Agent Engineering Framework
 
-1. **Stop giving AI more instructions** - Remove formatting, syntax, and mechanical rules from prose prompts. Keep `AGENTS.md` under 150 lines.
-2. **Give AI tools that can catch mistakes** - Wire compilers, linters, static type checks, schema validators, and automated tests behind `python scripts/verify.py`.
-3. **Make AI check its own work** - Run `python scripts/verify.py` after every change, inspect real exit codes, fix root causes directly, and re-run until green.
-4. **Use instructions only when AI needs help making decisions** - Reserve `AGENTS.md`, `rules.md`, and `SKILL.md` strictly for judgment calls, architecture, and domain tradeoffs.
+Ship reliable software with AI agents by replacing bloated prose instructions with **lean rules + hard deterministic verification gates + autonomous self-checking loops**.
+
+## Core Principle
+
+> **Prose instructions are suggestions; compilers, type checkers, linters, and tests are law.**
+
+Every mechanical rule that can be checked by a script belongs in a verification gate—not in a 500-line rules file that degrades attention and gets ignored mid-session.
+
+## The 4-Step Engineering Loop
+
+### Step 1 — Keep Agent Instructions Lean (`AGENTS.md` Budget)
+- Keep `AGENTS.md` concise (**<= 60 lines / <= 3,000 characters**).
+- Include only:
+  1. One-sentence project architecture & entry point.
+  2. Exact verification command(s) (e.g., `python scripts/verify.py`).
+  3. High-signal non-obvious constraints (security boundaries, invariants, forbidden directories).
+- **Remove from prose**: formatting preferences, style lectures, naming reminders, and historical changelogs. Move mechanical checks to linters/AST scripts.
+
+### Step 2 — Build a Single Deterministic Verification Gate
+Every repository must expose **one** non-interactive, exit-code-driven verification command (`0` = pass, non-zero = fail) that an agent can run in seconds:
+
+| Stack | Required Gate Checks | Recommended Single Entry Point |
+| --- | --- | --- |
+| **Python** | `py_compile` / AST static typing & hygiene (`no bare except`, typed public APIs) + `unittest`/`pytest` + CLI smoke check | `python scripts/verify.py` |
+| **TypeScript / Node** | `tsc --noEmit` + `eslint` + `vitest`/`jest` + `npm run build` | `npm run verify` |
+| **Go** | `go vet ./...` + `go test -race ./...` + `go build ./...` | `make verify` |
+| **Rust** | `cargo clippy -- -D warnings` + `cargo test` + `cargo check` | `make verify` |
+
+### Step 3 — Enforce the Autonomous Build -> Verify -> Fix Loop
+Never stop after writing code. Execute this strict loop:
+1. **Plan atomically**: Identify the exact files to change and the invariant each change must satisfy.
+2. **Implement**: Make minimal, surgical edits without unrelated refactors.
+3. **Run the gate**: Execute the repo's single verification command and inspect full stdout/stderr.
+4. **Fix root causes**: If any check fails, fix the underlying defect (never weaken tests, silence linters with blanket ignores, or skip checks).
+5. **Circuit breaker**: If the same failure persists after **3 consecutive attempts**, stop, report the exact failing output, and surface the blocker to the user.
+
+### Step 4 — Evidence-Backed Completion Contract
+An agent may claim a task is complete **only** when:
+- The verification gate ran **after the final edit** and exited with code `0`.
+- All reported test counts, metrics, and file paths come directly from the latest live tool output.
+- No untracked scratch files, debug prints, or secrets remain in the working tree.
+
+## Anti-Patterns to Eliminate Immediately
+
+- **Instruction Bloat**: Multi-hundred-line `AGENTS.md` / `rules.md` files repeating what a linter already enforces.
+- **"Looks Good" Completion**: Claiming code works without executing the build/test gate after the last edit.
+- **Test Weakening**: Deleting assertions, loosening types to `Any`, or adding bare `except:` to force a green build.
+- **Silent Fallbacks**: Swallowing errors instead of failing fast with actionable diagnostics.
+
+## CLI Workflow (`grok-framework`)
+
+```bash
+# Audit any repository for instruction bloat and missing verification gates (0-100 score)
+grok-framework audit --project .
+
+# Scaffold a lean AGENTS.md and deterministic verification gate
+grok-framework init --project ./my-repo
+
+# Execute deterministic compile + AST hygiene + unittest verification
+grok-framework verify --project .
+```

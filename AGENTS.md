@@ -1,12 +1,6 @@
-# AGENTS.md — grok-framework
+# AGENTS.md — AI Agent Engineering Framework
 
-## Mandatory Verification Gate
-```powershell
-python scripts/verify.py
-```
-Do not report work complete unless `python scripts/verify.py` exits with status `0`.
-
-## Decision Rules (Step 4)
-- Keep this project 100% standalone with zero imports from sibling folders.
-- Keep zero external runtime dependencies (Python 3.11+ standard library only).
-- Put mechanical checks in `src/grok_framework/runner.py`, never in prose.
+- **Purpose**: Standalone zero-dependency CLI & skill enforcing lean agent instructions and deterministic verification gates.
+- **Verify Command**: `python scripts/verify.py` (must exit `0` after every edit).
+- **Eval Command**: `python evals/run_evals.py` (6/6 golden evals must pass).
+- **Constraints**: Python 3.11+ standard library only; type all public functions; no bare `except:`.
