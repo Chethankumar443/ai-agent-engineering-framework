@@ -4,7 +4,7 @@ description: Production AI Agent Engineering Framework enforcing the 4-step auto
 ---
 # AI Agent Engineering Framework
 
-Ship reliable software with AI agents by replacing bloated prose instructions with **lean rules + hard deterministic verification gates + autonomous self-checking loops**.
+Ship reliable software with AI agents by replacing bloated prose instructions with **lean rules + hard deterministic verification gates + autonomous self-checking loops**. Works **100% standalone as a stack-agnostic skill** with zero Python setup required.
 
 ## Core Principle
 
@@ -18,7 +18,7 @@ Every mechanical rule that can be checked by a script belongs in a verification 
 - Keep `AGENTS.md` concise (**<= 60 lines / <= 3,000 characters**).
 - Include only:
   1. One-sentence project architecture & entry point.
-  2. Exact verification command(s) (e.g., `python scripts/verify.py`).
+  2. Exact verification command(s) (e.g., `python scripts/verify.py`, `npm run verify`).
   3. High-signal non-obvious constraints (security boundaries, invariants, forbidden directories).
 - **Remove from prose**: formatting preferences, style lectures, naming reminders, and historical changelogs. Move mechanical checks to linters/AST scripts.
 
@@ -53,15 +53,12 @@ An agent may claim a task is complete **only** when:
 - **Test Weakening**: Deleting assertions, loosening types to `Any`, or adding bare `except:` to force a green build.
 - **Silent Fallbacks**: Swallowing errors instead of failing fast with actionable diagnostics.
 
-## CLI Workflow (`grok-framework`)
+## Optional Python CLI (`agent-framework`)
+
+If the companion Python CLI is installed (`pip install`), you can also run automated audits and Python verification directly (add `--json` for machine-readable output):
 
 ```bash
-# Audit any repository for instruction bloat and missing verification gates (0-100 score)
-grok-framework audit --project .
-
-# Scaffold a lean AGENTS.md and deterministic verification gate
-grok-framework init --project ./my-repo
-
-# Execute deterministic compile + AST hygiene + unittest verification
-grok-framework verify --project .
+agent-framework audit --project .
+agent-framework init --project ./my-repo
+agent-framework verify --project .
 ```

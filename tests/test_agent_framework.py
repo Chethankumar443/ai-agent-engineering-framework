@@ -1,4 +1,4 @@
-"""Standalone unit and integration tests for grok-framework."""
+"""Standalone unit and integration tests for AI Agent Engineering Framework."""
 
 from __future__ import annotations
 
@@ -6,12 +6,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from grok_framework.auditor import audit_project
-from grok_framework.runner import run_verification
-from grok_framework.scaffold import init_grok_harness
+from agent_engineering_framework.auditor import audit_project
+from agent_engineering_framework.runner import run_verification
+from agent_engineering_framework.scaffold import init_agent_harness
 
 
-class TestGrokFramework(unittest.TestCase):
+class TestAgentEngineeringFramework(unittest.TestCase):
     def test_auditor_flags_instruction_bloat_and_missing_gates(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
@@ -25,7 +25,7 @@ class TestGrokFramework(unittest.TestCase):
     def test_scaffold_and_verify_clean_project(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp)
-            created = init_grok_harness(repo)
+            created = init_agent_harness(repo)
             self.assertEqual(len(created), 2)
             (repo / "src").mkdir()
             (repo / "src" / "math_util.py").write_text(

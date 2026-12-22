@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Self-verification gate for grok-framework (dogfoods runner.py)."""
+"""Self-verification gate for AI Agent Engineering Framework (dogfoods runner.py)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from grok_framework.auditor import audit_project  # noqa: E402
-from grok_framework.runner import run_verification  # noqa: E402
+from agent_engineering_framework.auditor import audit_project  # noqa: E402
+from agent_engineering_framework.runner import run_verification  # noqa: E402
 
 
 def main() -> int:
@@ -32,7 +32,7 @@ def main() -> int:
         print(f"[FAIL] Audit warnings: {audit.bloat_warnings} {audit.missing_gates}")
         return 1
 
-    print("\nGROK-FRAMEWORK VERIFICATION PASSED (exit 0)")
+    print("\nAI AGENT ENGINEERING FRAMEWORK VERIFICATION PASSED (exit 0)")
     return 0
 
 

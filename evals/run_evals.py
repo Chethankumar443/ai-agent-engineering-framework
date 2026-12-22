@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Executable 6-case Golden Evaluation Harness & Benchmark for grok-framework."""
+"""Executable 6-case Golden Evaluation Harness & Benchmark for AI Agent Engineering Framework."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
-from grok_framework.auditor import audit_project  # noqa: E402
-from grok_framework.runner import run_verification  # noqa: E402
-from grok_framework.scaffold import init_grok_harness  # noqa: E402
+from agent_engineering_framework.auditor import audit_project  # noqa: E402
+from agent_engineering_framework.runner import run_verification  # noqa: E402
+from agent_engineering_framework.scaffold import init_agent_harness  # noqa: E402
 
 
 def run_all_evals() -> dict[str, object]:
@@ -54,7 +54,7 @@ def run_all_evals() -> dict[str, object]:
 
         # G4: Clean scaffold + pass
         r4 = base / "g4"
-        init_grok_harness(r4)
+        init_agent_harness(r4)
         (r4 / "src").mkdir()
         (r4 / "src" / "ok.py").write_text("def double(n: int) -> int:\n    return n * 2\n", encoding="utf-8")
         (r4 / "tests").mkdir()
@@ -102,7 +102,7 @@ def run_all_evals() -> dict[str, object]:
 
     passed = sum(1 for c in cases if c["passed"])
     return {
-        "project": "grok-framework",
+        "project": "ai-agent-engineering-framework",
         "evals_passed": passed,
         "evals_total": len(cases),
         "cases": cases,

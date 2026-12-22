@@ -1,4 +1,4 @@
-"""Scaffold a lean Grok-compliant AGENTS.md and scripts/verify.py into any project."""
+"""Scaffold a lean AGENTS.md and scripts/verify.py into any project."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ AGENTS_TEMPLATE = """# AGENTS.md
 python scripts/verify.py
 ```
 
-## Decision Rules (Step 4 Only)
+## Decision Rules
 - Put mechanical checks (syntax, typing, tests) in `scripts/verify.py`, not in prose.
 - Make small atomic changes and fix root causes directly.
 """
 
 VERIFY_TEMPLATE = """#!/usr/bin/env python3
-\"\"\"Deterministic project verification gate (Grok 4-Step Framework).\"\"\"
+\"\"\"Deterministic project verification gate (AI Agent Engineering Framework).\"\"\"
 
 from __future__ import annotations
 
@@ -54,7 +54,7 @@ if __name__ == "__main__":
 """
 
 
-def init_grok_harness(target_dir: Path, overwrite: bool = False) -> list[str]:
+def init_agent_harness(target_dir: Path, overwrite: bool = False) -> list[str]:
     """Create lean AGENTS.md and scripts/verify.py in target_dir."""
     created: list[str] = []
     target_dir.mkdir(parents=True, exist_ok=True)

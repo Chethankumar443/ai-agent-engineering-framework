@@ -17,7 +17,7 @@ MECHANICAL_PROSE_RULES: tuple[tuple[str, str], ...] = (
 
 @dataclass(slots=True)
 class AuditReport:
-    """Result of auditing a repository against the Grok 4-Step Framework."""
+    """Result of auditing a repository against the AI Agent Engineering Framework."""
 
     project_dir: str
     instruction_files: dict[str, int] = field(default_factory=dict)
